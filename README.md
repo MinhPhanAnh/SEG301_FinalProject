@@ -1,66 +1,92 @@
-Đề Cương Đồ Án Cuối Kỳ
-Đề tài: Xây dựng Máy Tìm Kiếm Chuyên Sâu (Vertical Search Engine) - tìm kiếm công thức món ăn
-Các Bước Thực Hiện (5 Modules)
+# Vertical Search Engine for Recipes  
+A simple vertical search engine focused on retrieving and ranking cooking recipes.
 
-Module 1: Thu Thập Dữ Liệu (Crawling)
-Mục tiêu: Viết chương trình tự động lấy dữ liệu từ 1–2 website
-Việc cần làm:
-Chọn website phù hợp với lĩnh vực - dienmayxanh/vapbep + monngonmoingay
-Viết crawler bằng Python (Scrapy hoặc BeautifulSoup) - BeautifulSoup cho dienmayxanh + Selenium cho monngonmoingay
-Tuân thủ robots.txt, không spam website
-Lưu dữ liệu dạng JSON, CSV hoặc database nhỏ (SQLite, MongoDB)
-	
-Module 2: Xử Lý Văn Bản & Xây Dựng Chỉ Mục
-Mục tiêu: Làm sạch dữ liệu và xây dựng hệ thống tìm kiếm nhanh
-Việc cần làm:
-Làm sạch văn bản:
-oTách từ (tokenization)
-oBỏ từ dừng (ví dụ: “và”, “của”, “là”…)
-oChuyển về chữ thường
-o(Nâng cao) Dùng thư viện tiếng Việt như underthesea để tách gốc từ
-Xây dựng chỉ mục ngược (Inverted Index):
-Mỗi từ → danh sách các tài liệu chứa từ đó
-Mỗi tài liệu lưu: docID, số lần xuất hiện, vị trí từ
-Kết quả: Truy vấn nhanh hơn, không cần quét toàn bộ dữ liệu
+## Overview
+This project implements a complete mini search engine pipeline specialized for **food recipes**.  
+The system crawls recipe data from selected websites, processes and indexes the text, supports fast search with ranking, provides a simple web UI, and includes evaluation metrics for measuring search quality.
 
-Module 3: Truy Vấn & Xếp Hạng Kết Quả
-Mục tiêu: Nhận truy vấn từ người dùng và trả về kết quả phù hợp
-Việc cần làm:
-Xử lý truy vấn giống như xử lý dữ liệu
-Tính độ liên quan giữa truy vấn và tài liệu bằng: TF-IDF 
-Có thể thêm trọng số cho:
-Tiêu đề
-Các trường quan trọng (tên món, tên phim…)
-Kết quả: Trả về danh sách kết quả xếp hạng theo độ phù hợp
+The project is organized into **5 modules**:
 
-Module 4: Giao Diện Web
-Mục tiêu: Xây dựng website đơn giản để demo
-Việc cần làm:
-Dùng Flask hoặc Django để làm web
-Trang chủ: có ô nhập tìm kiếm
-Trang kết quả:
-Hiển thị tiêu đề (link về trang gốc)
-Đoạn tóm tắt có highlight từ khóa
-Phân trang nếu có nhiều kết quả
-Yêu cầu: Giao diện rõ ràng, dễ dùng, không cần quá đẹp
+1. Data Crawling  
+2. Text Processing & Inverted Index  
+3. Query Processing & Ranking  
+4. Web Interface  
+5. System Evaluation  
 
-Module 5: Đánh Giá Hệ Thống
-Mục tiêu: Kiểm tra xem hệ thống hoạt động tốt không
-Việc cần làm:
-Tạo 15–20 truy vấn mẫu
-Với mỗi truy vấn, đánh dấu 5–10 kết quả đúng (ground truth)
-Viết script tính các chỉ số:
-Precision@10: độ chính xác trong 10 kết quả đầu
-MAP (Mean Average Precision): chất lượng trung bình
-Kết quả: Có số liệu chứng minh hệ thống hoạt động hiệu quả
+---
 
-Kết Quả Cần Nộp
-Nộp những gì?
-Source code đầy đủ, có comment rõ ràng
-Báo cáo PDF gồm:
-oKiến trúc hệ thống
-oGiải thích thiết kế & thuật toán
-oKết quả đánh giá (Precision, MAP)
-oPhân công công việc từng thành viên
-Video demo ngắn
-Thuyết trình & Q&A trước giảng viên
+## Module 1: Data Crawling
+
+**Goal:** Collect recipe data automatically from 1–2 cooking websites.
+
+**Tasks:**
+- Select suitable websites (e.g., *dienmayxanh*, *monngonmoingay*).
+- Implement crawlers:
+  - `BeautifulSoup` for static HTML (dienmayxanh)
+  - `Selenium` for dynamic pages (monngonmoingay)
+- Save results in `JSON`.
+
+**Output:** A dataset of recipe items (title, ingredients, steps, URL).
+
+---
+
+## Module 2: Text Processing & Inverted Index
+
+**Goal:** Clean the crawled text and build a fast-searchable index.
+
+**Tasks:**
+- Text preprocessing:
+  - Tokenization  
+  - Lowercasing  
+  - Stopword removal  
+  - (Optional) Use `underthesea` for Vietnamese word segmentation  
+- Build an **Inverted Index**:
+  - Each term → list of documents containing it  
+  - Store info such as `docID`, term frequency, positions  
+
+**Output:** Cleaned dataset + inverted index for efficient retrieval.
+
+---
+
+## Module 3: Query Processing & Ranking
+
+**Goal:** Take user search queries and return ranked recipe results.
+
+**Tasks:**
+- Preprocess user query (same pipeline as Module 2).
+- Compute similarity using **Okapi BM25**.
+- Add possible weighting for important fields:
+  - Title  
+  - Ingredients  
+- Sort results by relevance score.
+
+**Output:** A ranked list of recipes matching the user query.
+
+---
+
+## Module 4: Web Interface
+
+**Goal:** Provide a simple demo website for recipe search.
+
+**Features:**
+- Built with **Flask**.
+- Search page with input box.
+- Results page:
+  - Recipe title linking to source page  
+  - Snippet with keyword highlighting  
+  - Pagination for long result lists  
+
+**Output:** A functional local web app to demonstrate end-to-end search.
+
+---
+
+## Module 5: System Evaluation
+
+**Goal:** Measure the quality of the search engine.
+
+**Tasks:**
+- Create 15–20 sample search queries.
+- For each query, manually label 5–10 relevant documents (ground truth).
+- Compute evaluation metrics:
+  - **Precision@10**
+  - **MAP (Mean Average Precision)**
